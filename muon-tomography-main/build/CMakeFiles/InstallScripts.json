@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

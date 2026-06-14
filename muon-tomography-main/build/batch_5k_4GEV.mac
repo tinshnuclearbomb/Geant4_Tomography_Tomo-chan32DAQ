@@ -1,0 +1,5 @@
+/muTomo/targetMaterial G4_AIR
+/run/initialize
+/gun/particle mu-
+/gun/energy 2 GeV
+/run/beamOn 5000

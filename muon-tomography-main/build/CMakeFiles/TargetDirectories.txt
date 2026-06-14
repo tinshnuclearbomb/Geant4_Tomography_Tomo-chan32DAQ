@@ -1,0 +1,7 @@
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/muography.dir
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/edit_cache.dir
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/rebuild_cache.dir
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/list_install_components.dir
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/install.dir
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/install/local.dir
+/Users/trungtinsh/Downloads/geant4-v11.3.2/muon-tomography-main/build/CMakeFiles/install/strip.dir

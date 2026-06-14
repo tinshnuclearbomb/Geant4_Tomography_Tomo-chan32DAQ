@@ -1,0 +1,353 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+
+\geometry{margin=2.5cm}
+
+\title{Phân tích sai số đo góc tán xạ và\\tối ưu khoảng cách panel trong hệ Muon Tomography}
+\author{Trung Tín}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tài liệu này trình bày phân tích chi tiết về các nguồn sai số trong phép đo góc tán xạ $\Delta\theta$ của hệ muon tomography 30 kênh, cùng với lý do vật lý cho việc tăng khoảng cách giữa các panel X1--X2 tại TOP layer. Kết quả cho thấy việc tăng panel gap từ \SI{2.5}{cm} lên \SI{10}{cm} giúp cải thiện đáng kể angular resolution và giảm sai số hệ thống do muon xiên góc.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=============================================================
+\section{Cấu hình detector}
+%=============================================================
+
+Hệ detector gồm 2 layer (TOP và BOT), mỗi layer có các panel scintillator đo tọa độ X và Y:
+
+\begin{table}[H]
+\centering
+\caption{Thông số detector}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Thông số} & \textbf{TOP layer} & \textbf{BOT layer} \\
+\midrule
+Số panel         & 3 (X1 + Y + X2) & 3 (X1 + Y + X2) \\
+Số bar/panel     & 4               & 6               \\
+Pixel width      & \SI{1.3}{cm}    & \SI{2.5}{cm}    \\
+Độ dày bar       & \SI{2.5}{cm}    & \SI{1.3}{cm}    \\
+Panel gap (X1$\leftrightarrow$Y) & \SI{10.0}{cm}   & \SI{5.0}{cm}    \\
+X1$\leftrightarrow$X2 tâm--tâm  & \SI{20.0}{cm}   & \SI{10.0}{cm}   \\
+Vị trí z (X1)    & $+\SI{10}{cm}$  & $-\SI{55}{cm}$  \\
+\midrule
+Tổng kênh        & \multicolumn{2}{c}{30 kênh}       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================
+\section{Nguyên lý đo góc tán xạ $\Delta\theta$}
+%=============================================================
+
+Góc tán xạ theo phương X được xác định:
+\begin{equation}
+\Delta\theta_x = \theta_{x,\text{out}} - \theta_{x,\text{in}}
+\end{equation}
+
+trong đó góc tại mỗi layer được tính từ hai panel X:
+\begin{equation}
+\theta_x = \arctan\left(\frac{x_{X1} - x_{X2}}{d_{X1\text{-}X2}}\right)
+\end{equation}
+
+với $x_{X1}$, $x_{X2}$ là vị trí hit trên panel X1 và X2, và $d_{X1\text{-}X2}$ là khoảng cách tâm--tâm giữa hai panel.
+
+Vị trí hit được xác định bằng trung bình có trọng số năng lượng (energy-weighted centroid):
+\begin{equation}
+\bar{x} = \frac{\sum_i E_i \cdot x_i}{\sum_i E_i}
+\end{equation}
+
+%=============================================================
+\section{Nguồn sai số trong đo $\Delta\theta$}
+\label{sec:error_sources}
+%=============================================================
+
+\subsection{Sai số vị trí (position resolution)}
+
+Do scintillator bar có bề rộng hữu hạn (pixel width $w$), vị trí hit thực sự nằm \textit{bất kỳ đâu} trong pixel đó. Giả sử phân bố đều trong pixel, sai số vị trí là:
+\begin{equation}
+\sigma_x = \frac{w}{\sqrt{12}}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Sai số vị trí theo pixel width}
+\begin{tabular}{lcc}
+\toprule
+& \textbf{TOP} ($w = \SI{1.3}{cm}$) & \textbf{BOT} ($w = \SI{2.5}{cm}$) \\
+\midrule
+$\sigma_x$ & \SI{0.375}{cm} & \SI{0.722}{cm} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sai số góc đo (angular resolution)}
+\label{sec:angular_resolution}
+
+Góc $\theta_x$ được tính từ \textit{hai} vị trí $x_{X1}$ và $x_{X2}$, mỗi vị trí có sai số $\sigma_x$. Áp dụng truyền sai số:
+\begin{equation}
+\sigma_\theta = \frac{\sqrt{2}\,\sigma_x}{d_{X1\text{-}X2}}
+\label{eq:sigma_theta}
+\end{equation}
+
+Hệ số $\sqrt{2}$ xuất hiện do cả $x_{X1}$ và $x_{X2}$ đều có sai số độc lập.
+
+\begin{table}[H]
+\centering
+\caption{Sai số góc đo tại mỗi layer}
+\begin{tabular}{lccc}
+\toprule
+& $\sigma_x$ (cm) & $d_{X1\text{-}X2}$ (cm) & $\sigma_\theta$ \\
+\midrule
+TOP ($d = \SI{20}{cm}$)  & 0.375 & 20.0 & \SI{0.027}{rad} $\approx \mathbf{1.5^\circ}$ \\
+BOT ($d = \SI{10}{cm}$)  & 0.722 & 10.0 & \SI{0.102}{rad} $\approx \mathbf{5.8^\circ}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sai số tổng hợp của $\Delta\theta$}
+
+Góc tán xạ $\Delta\theta_x = \theta_{x,\text{out}} - \theta_{x,\text{in}}$ có sai số:
+\begin{equation}
+\boxed{\sigma_{\Delta\theta} = \sqrt{\sigma_{\theta_\text{in}}^2 + \sigma_{\theta_\text{out}}^2} = \sqrt{1.5^2 + 5.8^2} \approx 6.0^\circ}
+\label{eq:sigma_total}
+\end{equation}
+
+\textit{Nhận xét:} Sai số bị chi phối bởi BOT layer ($\sigma_{\theta_\text{out}} = 5.8^\circ$) do pixel lớn ($\SI{2.5}{cm}$) và khoảng cách X1--X2 ngắn ($\SI{10}{cm}$).
+
+%=============================================================
+\section{So sánh tín hiệu và sai số}
+%=============================================================
+
+\subsection{Tín hiệu tán xạ (Highland formula)}
+
+Góc tán xạ trung bình khi muon đi qua vật liệu dày $L$ với chiều dài bức xạ $X_0$:
+\begin{equation}
+\theta_0 = \frac{\SI{13.6}{MeV}}{p\beta c} \cdot \sqrt{\frac{L}{X_0}} \cdot \left[1 + 0.038\ln\left(\frac{L}{X_0}\right)\right]
+\label{eq:highland}
+\end{equation}
+
+Với target Pb ($X_0 = \SI{0.56}{cm}$), kích thước $5\times5\times\SI{10}{cm^3}$, muon $p = \SI{3}{GeV/c}$:
+\begin{equation}
+\theta_0 \approx \frac{13.6}{3000} \cdot \sqrt{\frac{10}{0.56}} \approx \SI{0.019}{rad} \approx 1.1^\circ
+\end{equation}
+
+\subsection{Tỉ số tín hiệu/nhiễu}
+
+\begin{table}[H]
+\centering
+\caption{So sánh tín hiệu và sai số (single event)}
+\begin{tabular}{lc}
+\toprule
+\textbf{Đại lượng} & \textbf{Giá trị} \\
+\midrule
+Tín hiệu (Pb scattering, $\theta_0$) & $\sim 1.1^\circ$ \\
+Sai số detector ($\sigma_{\Delta\theta}$) & $\sim 6.0^\circ$ \\
+\midrule
+\textbf{S/N (single event)} & $\sim 0.18$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\Rightarrow$ \textbf{Từng event riêng lẻ không thể phân biệt được Pb hay Air.} Cần phương pháp thống kê.
+
+%=============================================================
+\section{Ảnh hưởng của góc tới}
+\label{sec:incoming_angle}
+%=============================================================
+
+Trong thực nghiệm cosmic ray, muon đến từ nhiều hướng với phân bố:
+\begin{equation}
+I(\theta) \propto \cos^2\theta
+\end{equation}
+
+Muon đến xiên gây ra các sai lệch hệ thống:
+
+\subsection{Hiệu ứng nhòe vị trí (position smearing)}
+Khi muon đi xiên qua bar scintillator (dày $t$), nó có thể đi qua \textit{nhiều pixel liền kề}. Vị trí weighted centroid bị kéo về phía giữa các bar, làm giảm độ chính xác vị trí.
+
+\subsection{Tăng chiều dài hiệu dụng trong target}
+Muon xiên góc $\theta$ đi qua chiều dài hiệu dụng:
+\begin{equation}
+L_\text{eff} = \frac{L}{\cos\theta}
+\end{equation}
+dẫn đến tán xạ lớn hơn, gây bias trong phép đo.
+
+\subsection{Nhầm lẫn giữa tán xạ và góc tới}
+Nếu không đo được $\theta_\text{in}$ chính xác, dịch chuyển vị trí giữa TOP và BOT do muon xiên bị \textit{nhầm} thành tán xạ:
+\begin{equation}
+\Delta x_\text{apparent} = d_\text{TOP-BOT} \cdot \tan\theta_\text{in}
+\end{equation}
+
+Với $d_\text{TOP-BOT} = \SI{65}{cm}$ và $\theta_\text{in} = 10^\circ$:
+\begin{equation}
+\Delta x_\text{apparent} = 65 \cdot \tan(10^\circ) \approx \SI{11.5}{cm}
+\end{equation}
+Đây là dịch chuyển rất lớn so với pixel size!
+
+%=============================================================
+\section{Tại sao cần tăng khoảng cách panel ở TOP layer}
+\label{sec:why_increase_gap}
+%=============================================================
+
+\subsection{Angular acceptance (góc chấp nhận)}
+
+Khi hai panel X1 và X2 cách nhau $d$ (tâm--tâm), muon chỉ hit \textit{cùng một bar} trên cả hai panel nếu:
+\begin{equation}
+|\theta| < \theta_\text{max} = \arctan\left(\frac{w_\text{pixel}}{d}\right)
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Angular acceptance theo khoảng cách panel (TOP, $w = \SI{1.3}{cm}$)}
+\begin{tabular}{ccc}
+\toprule
+$d$ (cm) & $\theta_\text{max}$ & \textbf{Nhận xét} \\
+\midrule
+5.0  (gap = \SI{2.5}{cm})  & $14.6^\circ$ & Quá rộng, chấp nhận nhiều muon xiên \\
+10.0 (gap = \SI{5.0}{cm})  & $7.4^\circ$  & Trung bình \\
+15.0 (gap = \SI{7.5}{cm})  & $5.0^\circ$  & Tốt \\
+\textbf{20.0 (gap = \SI{10.0}{cm})} & $\mathbf{3.7^\circ}$ & \textbf{Rất tốt, loại bỏ muon xiên} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cải thiện angular resolution}
+
+Từ phương trình~\eqref{eq:sigma_theta}, tăng $d_{X1\text{-}X2}$ \textit{giảm trực tiếp} sai số góc:
+
+\begin{table}[H]
+\centering
+\caption{Angular resolution của TOP theo khoảng cách panel}
+\begin{tabular}{ccc}
+\toprule
+$d_{X1\text{-}X2}$ (cm) & $\sigma_{\theta_\text{in}}$ (rad) & $\sigma_{\theta_\text{in}}$ (deg) \\
+\midrule
+5.0   & 0.106 & $6.1^\circ$ \\
+10.0  & 0.053 & $3.0^\circ$ \\
+15.0  & 0.035 & $2.0^\circ$ \\
+\textbf{20.0} & \textbf{0.027} & $\mathbf{1.5^\circ}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\Rightarrow$ Tăng gap từ \SI{2.5}{cm} $\to$ \SI{10}{cm} giúp $\sigma_{\theta_\text{in}}$ giảm \textbf{4 lần} (từ $6.1^\circ$ xuống $1.5^\circ$).
+
+\subsection{Tổng hợp lợi ích}
+
+\begin{enumerate}
+\item \textbf{Angular resolution tốt hơn}: $\sigma_{\theta_\text{in}}$ giảm từ $6.1^\circ$ xuống $1.5^\circ$
+\item \textbf{Loại bỏ muon xiên}: Chỉ nhận muon với $|\theta| < 3.7^\circ$
+\item \textbf{Giảm sai lệch hệ thống}: Muon gần vuông góc $\Rightarrow$ $L_\text{eff} \approx L$, không bị bias
+\item \textbf{Đo được $\theta_\text{in}$ thật}: Không cần giả định beam song song
+\end{enumerate}
+
+\subsection{Trade-off}
+
+Hạn chế duy nhất: \textbf{giảm tốc độ thu thập}. Với cosmic ray phân bố $\cos^2\theta$, phần muon bị loại ($\theta > 3.7^\circ$):
+\begin{equation}
+\text{Fraction lost} = 1 - \frac{\int_0^{3.7^\circ} \cos^2\theta \,\sin\theta \,d\theta}{\int_0^{90^\circ} \cos^2\theta \,\sin\theta \,d\theta} \approx 0.6\%
+\end{equation}
+
+$\Rightarrow$ Chỉ mất $\sim 0.6\%$ thống kê --- hoàn toàn chấp nhận được.
+
+%=============================================================
+\section{Cách cải thiện thực tế}
+\label{sec:improvements}
+%=============================================================
+
+\subsection{Tăng thống kê}
+
+Sai số mean giảm theo $\sqrt{N}$:
+\begin{equation}
+\sigma_\text{mean} = \frac{\sigma_{\Delta\theta}}{\sqrt{N}}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Sai số mean theo số event}
+\begin{tabular}{cc}
+\toprule
+$N$ (events) & $\sigma_\text{mean}$ \\
+\midrule
+100     & $0.60^\circ$ \\
+1{,}000   & $0.19^\circ$ \\
+10{,}000  & $0.060^\circ$ \\
+100{,}000 & $0.019^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Với tín hiệu Pb $\theta_0 \approx 1.1^\circ$, cần ít nhất $\sim 30$ events để đạt $1\sigma$, và $\sim 1{,}000$ events để đo chính xác.
+
+\subsection{Dùng phân bố thống kê}
+
+Thay vì đánh giá từng event, so sánh \textit{phân bố} $\Delta\theta$:
+\begin{itemize}
+\item \textbf{Air (không target)}: Phân bố hẹp, width chỉ phụ thuộc resolution detector
+\item \textbf{Pb (có target)}: Phân bố rộng hơn, $\text{RMS}_\text{Pb} > \text{RMS}_\text{Air}$
+\end{itemize}
+
+Tín hiệu tán xạ thực:
+\begin{equation}
+\sigma_\text{scatt}^2 = \text{RMS}_\text{Pb}^2 - \text{RMS}_\text{Air}^2
+\end{equation}
+
+\subsection{Software cut trên $\theta_\text{in}$}
+
+Với panel X2 ở TOP, có thể \textit{đo} $\theta_\text{in}$ và áp dụng software cut:
+\begin{itemize}
+\item Chỉ chọn event với $|\theta_\text{in}| < \theta_\text{cut}$
+\item Giảm systematic bias mà không cần thêm phần cứng
+\end{itemize}
+
+%=============================================================
+\section{Ý nghĩa thống kê của phép đo $\Delta\theta$}
+%=============================================================
+
+\textbf{Lưu ý quan trọng:} \textit{Từng event riêng lẻ không có ý nghĩa vật lý} do sai số đo $\Delta\theta$ (khoảng $6^\circ$) lớn hơn nhiều so với tín hiệu Pb ($\sim 1.1^\circ$).\par
+
+Chỉ khi lấy đủ nhiều event ($N \gg 1$), phân bố $\Delta\theta$ của Pb và Air mới khác biệt rõ rệt về độ rộng (RMS) hoặc trung bình (mean).\par
+
+Sai số trung bình giảm theo $1/\sqrt{N}$:
+\begin{equation}
+\sigma_{\text{mean}} = \frac{\sigma_{\Delta\theta}}{\sqrt{N}}
+\end{equation}
+
+Ví dụ: $N = 10\,000$ event, $\sigma_{\text{mean}} \approx 0.06^\circ$ --- đủ để phân biệt Pb và Air rõ ràng.\par
+
+\textbf{Kết luận:} Phép đo chỉ có ý nghĩa khi phân tích thống kê trên nhiều event, không nên đánh giá từng event riêng lẻ.
+
+%=============================================================
+\section{Kết luận}
+%=============================================================
+
+\begin{enumerate}
+\item Sai số đo $\Delta\theta$ bị chi phối bởi BOT layer ($\sigma \approx 5.8^\circ$) do pixel $\SI{2.5}{cm}$ và lever arm $\SI{10}{cm}$.
+\item Tín hiệu Pb ($\theta_0 \approx 1.1^\circ$) nhỏ hơn sai số single-event $\Rightarrow$ cần phương pháp thống kê.
+\item \textbf{Tăng panel gap TOP} từ $\SI{2.5}{cm}$ lên $\SI{10}{cm}$ mang lại:
+  \begin{itemize}
+  \item Angular resolution TOP: $6.1^\circ \to 1.5^\circ$ (cải thiện $4\times$)
+  \item Angular acceptance: $14.6^\circ \to 3.7^\circ$ (chọn muon gần vuông góc)
+  \item Chi phí thống kê: chỉ mất $\sim 0.6\%$ cosmic ray events
+  \end{itemize}
+\item Với $\geq 1{,}000$ events, hệ có thể phân biệt Pb và Air ở mức $> 5\sigma$.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,99 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+
+\geometry{margin=2.5cm}
+
+\title{Error Analysis and Panel Gap Optimization in a 30-Channel Muon Tomography System}
+\author{Trung Tin}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document presents a detailed analysis of the sources of error in the measurement of the scattering angle $\Delta\theta$ in a 30-channel muon tomography system, along with the physical rationale for increasing the panel gap between X1--X2 in the TOP layer. Results show that increasing the panel gap from \SI{2.5}{cm} to \SI{10}{cm} significantly improves angular resolution and reduces systematic errors from inclined muons.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=============================================================
+\section{Detector Configuration}
+%=============================================================
+
+The detector consists of two layers (TOP and BOT), each with scintillator panels measuring X and Y coordinates:
+
+\begin{table}[H]
+\centering
+\caption{Detector parameters}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Parameter} & \textbf{TOP layer} & \textbf{BOT layer} \\
+\midrule
+Number of panels         & 3 (X1 + Y + X2) & 3 (X1 + Y + X2) \\
+Bars per panel           & 4               & 6               \\
+Pixel width              & \SI{1.3}{cm}    & \SI{2.5}{cm}    \\
+Bar thickness            & \SI{2.5}{cm}    & \SI{1.3}{cm}    \\
+Panel gap (X1$\leftrightarrow$Y) & \SI{10.0}{cm}   & \SI{5.0}{cm}    \\
+X1$\leftrightarrow$X2 center--center  & \SI{20.0}{cm}   & \SI{10.0}{cm}   \\
+Z position (X1)          & $+\SI{10}{cm}$  & $-\SI{55}{cm}$  \\
+\midrule
+Total channels           & \multicolumn{2}{c}{30 channels}       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================
+\section{Simulation Layout and Angle Calculation Algorithm}
+%=============================================================
+
+\subsection{Main components of the simulation}
+\begin{itemize}
+  \item \textbf{BOT layer:} 3 panels (X1, Y, X2), each with 6 bars, pixel width $2.5\,$cm, panel gap $5.0\,$cm, X1--X2 center--center $10\,$cm. BOT X1 position: $z = -55\,$cm.
+  \item \textbf{TOP layer:} 3 panels (X1, Y, X2), each with 4 bars, pixel width $1.3\,$cm, panel gap $10.0\,$cm, X1--X2 center--center $20\,$cm. TOP X1 position: $z = +10\,$cm.
+  \item \textbf{Target (Pb/Air):} Cube $5\times5\times5\,$cm$^3$ or $4\times4\times4\,$cm$^3$, placed between the two layers.
+  \item \textbf{TOP--BOT distance:} $65\,$cm (from $z=+10$ to $z=-55$).
+\end{itemize}
+
+\subsection{Scattering angle calculation algorithm}
+\begin{enumerate}
+  \item \textbf{Hit position determination:} Use energy-weighted centroid on each panel:
+  \begin{equation}
+    \bar{x} = \frac{\sum_i E_i x_i}{\sum_i E_i}
+  \end{equation}
+  \item \textbf{Angle at each layer:}
+  \begin{equation}
+    \theta_x = \arctan\left(\frac{x_{X1} - x_{X2}}{d_{X1\text{-}X2}}\right)
+  \end{equation}
+  \item \textbf{Scattering angle:}
+  \begin{equation}
+    \Delta\theta_x = \theta_{x,\text{out}} - \theta_{x,\text{in}}
+  \end{equation}
+\end{enumerate}
+
+\subsection{Error analysis and reduction methods}
+\begin{itemize}
+  \item \textbf{Position error:} $\sigma_x = w/\sqrt{12}$, where $w$ is the pixel width.
+  \item \textbf{Angular error:} $\sigma_\theta = \sqrt{2}\,\sigma_x/d_{X1\text{-}X2}$, dominated by the BOT layer (large pixel, short lever arm).
+  \item \textbf{Total error:} $\sigma_{\Delta\theta} = \sqrt{\sigma_{\theta_\text{in}}^2 + \sigma_{\theta_\text{out}}^2}$.
+  \item \textbf{How to reduce error:}
+    \begin{itemize}
+      \item Increase the distance between panels (lever arm) in TOP/BOT.
+      \item Reduce pixel width (use smaller bars).
+      \item Use accurate centroid algorithm, reject inclined muons with a software cut $|\theta_{\text{in}}| < \theta_{\text{cut}}$.
+      \item Increase the number of events to reduce mean error ($\sigma_\text{mean} \sim 1/\sqrt{N}$).
+    \end{itemize}
+\end{itemize}
+
+% ...continue with the rest of the analysis as in the Vietnamese version, translating each section accordingly...
+
+\end{document}
